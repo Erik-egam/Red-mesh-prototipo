@@ -1,26 +1,139 @@
 @import "tailwindcss";
 
+/* ============================================================
+   SafeNet — Tema de diseño (colores extraídos de Stitch)
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Superficies (fondo oscuro azulado) */
+  --color-background: #051424;
+  --color-surface: #051424;
+  --color-surface-container-low: #0d1c2d;
+  --color-surface-container: #122131;
+  --color-surface-container-high: #1c2b3c;
+  --color-surface-container-highest: #273647;
+  --color-surface-container-lowest: #010f1f;
+
+  /* Principal (azul eléctrico) */
+  --color-primary: #adc6ff;
+  --color-primary-container: #4a8eff;
+  --color-on-primary: #002e68;
+  --color-on-primary-container: #00285c;
+
+  /* Secundario (rojo intenso SOS) */
+  --color-secondary-container: #a80226;
+  --color-on-secondary-container: #ffb2b2;
+
+  /* Terciario (verde conectado/ubicación) */
+  --color-tertiary: #49dfa2;
+  --color-tertiary-container: #00a572;
+  --color-on-tertiary: #003824;
+  --color-on-tertiary-container: #00311f;
+
+  /* Texto */
+  --color-on-surface: #d4e4fa;
+  --color-on-surface-variant: #c1c6d6;
+
+  /* Outline */
+  --color-outline-variant: #414754;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-high: var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-surface-container-lowest: var(--color-surface-container-lowest);
+
+  --color-primary: var(--color-primary);
+  --color-primary-container: var(--color-primary-container);
+  --color-on-primary: var(--color-on-primary);
+  --color-on-primary-container: var(--color-on-primary-container);
+
+  --color-secondary-container: var(--color-secondary-container);
+  --color-on-secondary-container: var(--color-on-secondary-container);
+
+  --color-tertiary: var(--color-tertiary);
+  --color-tertiary-container: var(--color-tertiary-container);
+  --color-on-tertiary: var(--color-on-tertiary);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+
+  --color-on-surface: var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+
+  --color-outline-variant: var(--color-outline-variant);
+
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  * {
+    scrollbar-width: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga" 1;
+    -moz-font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+  }
+
+  .shadow-glow-sos {
+    box-shadow: 0 0 36px rgba(240, 68, 82, 0.45);
+  }
+
+  .shadow-glow-sos-active {
+    box-shadow: 0 0 50px rgba(240, 68, 82, 0.7);
+  }
 }
