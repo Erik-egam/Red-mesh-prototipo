@@ -60,7 +60,7 @@ export default function BottomNav({ activeScreen }: BottomNavProps) {
                   </span>
                 )}
                 <span
-                  className={`material-symbols-outlined text-[8px] font-bold transition-all duration-200 ${
+                  className={`text-[9px] font-bold uppercase tracking-wider transition-all duration-200 leading-none ${
                     isActive ? "text-primary" : "text-on-surface-variant/50"
                   }`}
                 >
