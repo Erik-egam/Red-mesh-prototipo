@@ -43,12 +43,12 @@ type MapMember = {
 
 export default function SafeMap() {
   const { users, isSOSActive } = useEmergency();
-  const [mapCenter, setMapCenter] = useState<[number, number]>([19.4326, -99.1332]);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([4.8113, -75.6959]);
   const [markerPositions, setMarkerPositions] = useState<MapMember[]>([]);
 
   // Generar posiciones aleatorias cercanas para demo
   useEffect(() => {
-    const base: [number, number] = [19.4326, -99.1332];
+    const base: [number, number] = [4.8113, -75.6959];
     const positions = users.map((u) => {
       const offsetLat = (Math.random() - 0.5) * 0.02;
       const offsetLng = (Math.random() - 0.5) * 0.02;
@@ -61,7 +61,7 @@ export default function SafeMap() {
     setMapCenter(base);
   }, [users]);
 
-  const basePosition: [number, number] = [19.4326, -99.1332];
+  const basePosition: [number, number] = [4.8113, -75.6959];
 
   if (isSOSActive) {
     return null;

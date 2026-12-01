@@ -405,7 +405,7 @@ export default function MapaTiempoReal() {
                       <span className="text-sm text-on-surface font-bold truncate">Tú (Dispositivo)</span>
                       <span className="text-[9px] px-2 py-0.5 rounded bg-primary/20 text-primary font-bold border border-primary/30">Transmisor</span>
                     </div>
-                    <span className="text-xs text-on-surface-variant truncate">Av. Insurgentes 450 • Precisión 100%</span>
+                    <span className="text-xs text-on-surface-variant truncate">Pereira, Risaralda • Precisión 100%</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
