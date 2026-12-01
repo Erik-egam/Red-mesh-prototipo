@@ -28,7 +28,7 @@ export default function BottomNav({ activeScreen }: BottomNavProps) {
   const currentScreen = activeScreen ?? "inicio";
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 pb-safe pointer-events-none">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 pb-safe pointer-events-none">
       <div className="px-4 pb-2 max-w-md mx-auto">
         <div className="pointer-events-auto flex items-center justify-around h-16 rounded-[28px] bg-surface-container/95 backdrop-blur-2xl shadow-[0_20px_40px_rgba(0,0,0,0.6)] px-3 border border-outline-variant/40">
           {NAV_ITEMS.map((item) => {

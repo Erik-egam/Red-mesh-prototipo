@@ -191,8 +191,8 @@ export default function MapaTiempoReal() {
           </div>
 
           {/* Botón SOS gigante flotante sobre el mapa */}
-          <div className="absolute bottom-20 right-4 z-50 flex flex-col items-end gap-2">
-            <div className="relative w-48 h-48 flex items-center justify-center">
+          <div className="fixed bottom-[140px] right-4 z-[100] flex flex-col items-end gap-2 pointer-events-auto">
+            <div className="relative w-40 h-40 flex items-center justify-center">
               <svg
                 className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
                 viewBox="0 0 176 176"
@@ -220,14 +220,14 @@ export default function MapaTiempoReal() {
                 onTouchStart={handleTouchStart}
                 onTouchEnd={endPress}
                 onTouchCancel={endPress}
-                className={`w-40 h-40 rounded-full bg-gradient-to-tr from-secondary-container via-red-600 to-secondary flex flex-col items-center justify-center text-white shadow-[0_0_40px_rgba(168,2,38,0.5)] active:scale-95 transition-all duration-150 ${sosTriggered ? "animate-bounce shadow-[0_0_50px_rgba(168,2,38,0.7)]" : ""}`}
+                className={`w-28 h-28 rounded-full bg-gradient-to-tr from-secondary-container via-red-600 to-secondary flex flex-col items-center justify-center text-white shadow-[0_0_30px_rgba(168,2,38,0.5)] active:scale-95 transition-all duration-150 ${sosTriggered ? "animate-bounce shadow-[0_0_40px_rgba(168,2,38,0.7)]" : ""}`}
                 id="sos-btn-mapa"
                 type="button"
               >
-                <span className="font-mono text-[32px] tracking-wider leading-none font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                <span className="font-mono text-[24px] tracking-wider leading-none font-bold text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
                   SOS
                 </span>
-                <span className="material-symbols-outlined text-[20px] text-white/90 mt-1" style={FILL}>
+                <span className="material-symbols-outlined text-[16px] text-white/90 mt-0.5" style={FILL}>
                   emergency_share
                 </span>
               </button>
